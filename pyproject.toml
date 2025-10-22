@@ -1,0 +1,30 @@
+[project]
+name = "photo-bak"
+version = "0.1.0"
+description = "Back up the photos uploaded to Immich (since the last backup), and then compress and encrypt them for easy uploading to a cloud drive."
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "anyio>=4.11.0",
+    "asyncpg>=0.30.0",
+]
+license = {text = "MIT"}
+authors = [
+    {name = "igzhang", email = "rainbroadcast@gmail.com"},
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "pytest>=8.4.2",
+    "pytest-asyncio>=1.2.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/igzhang/myproject"
+
+[project.scripts]
+photo_bak = "photo_bak.main:main"
