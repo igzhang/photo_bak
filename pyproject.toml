@@ -1,6 +1,6 @@
 [project]
 name = "photo-bak"
-version = "0.1.0"
+version = "0.2.0"
 description = "Back up the photos uploaded to Immich (since the last backup), and then compress and encrypt them for easy uploading to a cloud drive."
 readme = "README.md"
 requires-python = ">=3.13"

@@ -2,7 +2,8 @@ import os
 import anyio
 from photo_bak.timestamp import read_last_timestamp_str, write_last_timestamp_str
 from photo_bak.db import fetch_incremental_original_paths
-from photo_bak.compress import compress_files_7z
+# from photo_bak.compress import compress_files_7z
+from photo_bak.package import compress_files_fast
 
 
 async def run():
@@ -12,6 +13,7 @@ async def run():
     db_password = os.getenv("DB_PASSWORD", "postgres")
     db_name = os.getenv("DB_NAME", "immich")
     compress_password = os.getenv("COMPRESS_PASSWORD", "your_password")
+    back_dir = os.getenv("BAK_DIR", "/data")
 
     dsn = f"postgresql://{db_user}:{db_password}@{db_host}:{db_port}/{db_name}"
 
@@ -21,7 +23,13 @@ async def run():
 
     if paths:
         print(f"Find incremental photos: {len(paths)} files")
-        await compress_files_7z(paths, f"/data/backup_{latest_time}.bak", compress_password)
+        # await compress_files_7z(paths, f"/data/backup_{latest_time}.bak", compress_password)
+        compress_files_fast(
+            paths,
+            output_dir=back_dir,
+            password=compress_password,
+            volume_size_mb=500
+        )
 
         await write_last_timestamp_str(last_timestamp_path, latest_time)
     else:
