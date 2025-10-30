@@ -25,9 +25,10 @@
 ## DB_PASSWORD
 ## DB_NAME
 ## COMPRESS_PASSWORD：压缩密码
+## BAK_DIR：输出文件夹
 
 # docker 
-docker run -it --rm -v $(DIR):/data -e DB_PORT=$(DB_PORT) --net=host igzhang/photo_bak:0.1
+docker run -it --rm -v $(DIR):/data -e DB_PORT=$(DB_PORT) --net=host igzhang/photo_bak
 
 # or makefile
 make run DIR=${immich-app/library} DB_PORT=5433

@@ -3,6 +3,8 @@ import datetime
 import tempfile
 from pathlib import Path
 import shlex
+import os
+
 
 def compress_files_fast(file_paths, output_dir, password, volume_size_mb=500):
     """
@@ -29,6 +31,9 @@ def compress_files_fast(file_paths, output_dir, password, volume_size_mb=500):
     # 创建一个临时文件列表
     with tempfile.NamedTemporaryFile(mode="w", delete=False, encoding="utf-8") as list_file:
         for path in file_paths:
+            if not os.path.exists(path):
+                print(f"warning: {path} not found!")
+                continue
             list_file.write(f"{path}\n")
         list_path = list_file.name
 
